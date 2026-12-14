@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="../"><title>Layout test</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="scene"></div><div id="snow"></div><main id="app"></main><div id="alert"></div>
+<script src="data/questions.js"></script><script src="assets-manifest.js"></script><script src="engine.js"></script><script src="script.js"></script><script src="games.js"></script>
+<script>
+window.addEventListener('load',()=>{
+ const issues=[]
+ const inspect=key=>{if(document.documentElement.scrollWidth>innerWidth+1)issues.push(key)}
+ try{
+  inspect('Title')
+  library();inspect('Menu')
+  for(let i=0;i<8;i++){
+   slot='check-'+innerWidth;s=E.start(i,true)
+   render();inspect(game().title+' intro')
+   s.phase='play';render();inspect(game().title)
+   if(i===5){s.part.open=true;render();inspect('Audio')}
+   if(i===6){s.round=4;s.phase='lock';s.wheels=[0,0,0,0];render();inspect('Lock')}
+  }
+  s.codes=E.encode(s.word);s.phase='decode';render();inspect('Code')
+  s.phase='finish';render();inspect('Certificate')
+  clearSave(slot);home()
+  parent.postMessage(issues.length?'Check overflow on '+issues.join(', '):'No horizontal overflow detected.','*')
+ }catch(err){parent.postMessage('Error · '+err.message,'*')}
+})
+</script></body></html>

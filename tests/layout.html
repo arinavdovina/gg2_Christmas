@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Quest · display check</title>
+<style>body{font:18px system-ui;margin:20px;background:#eff6ff;color:#163154}iframe{display:block;border:none;transform-origin:top left}section{overflow:hidden;margin:12px 0}strong{display:block;margin-top:22px}</style>
+<h1>City Creatures · display check</h1><p>The three previews check horizontal overflow at each width and stop at the title screen. This page does not change your real quest.</p>
+<script>
+for(const [w,h] of [[375,812],[768,1024],[1440,900]]){
+ const status=document.createElement('strong'),block=document.createElement('section'),frame=document.createElement('iframe')
+ const scale=Math.min(1,(innerWidth-42)/w)
+ frame.width=w;frame.height=h;frame.style.transform='scale('+scale+')';block.style.height=Math.ceil(h*scale)+'px'
+ status.textContent=w+' × '+h+' · checking…'
+ window.addEventListener('message',e=>{if(e.source===frame.contentWindow&&typeof e.data==='string')status.textContent=w+' × '+h+' · '+e.data})
+ frame.src='screen.html';block.append(frame);document.body.append(status,block)
+}
+</script></html>
